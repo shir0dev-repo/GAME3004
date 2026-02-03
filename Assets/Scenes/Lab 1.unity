@@ -938,7 +938,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   surface: {fileID: 1624794019}
-  RobotPrefab: {fileID: 1337358805832462003, guid: 2fbb43340ba0f994f81a8f497b4658a2, type: 3}
+  RobotPrefab: {fileID: 3932885296972648839, guid: 2fbb43340ba0f994f81a8f497b4658a2, type: 3}
   player: {fileID: 305988634}
 --- !u!114 &1624794019
 MonoBehaviour:
