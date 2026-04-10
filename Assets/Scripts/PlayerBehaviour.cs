@@ -22,7 +22,7 @@ public class PlayerBehaviour : MonoBehaviour
     private void Awake()
     {
         MazeGenerator.OnMazeGenerated += StartPlayer;
-        gameObject.SetActive(false);
+        
     }
 
     private void StartPlayer(Vector2Int position)

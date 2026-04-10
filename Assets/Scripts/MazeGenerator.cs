@@ -9,14 +9,14 @@ public class MazeGenerator : MonoBehaviour
 {
     const int GRID_SIZE = 30;
 
-    class Cell
+    public class Cell
     {
         public Vector2Int Position;
         public bool Visited;
         public bool IsTile;
     }
 
-    Cell[,] _grid;
+    public Cell[,] Grid { get; private set; }
 
     [SerializeField] private GameObject _wallPF;
     [SerializeField] private GameObject _groundPF;
@@ -31,12 +31,12 @@ public class MazeGenerator : MonoBehaviour
 
     private void InitGrid()
     {
-        _grid = new Cell[GRID_SIZE, GRID_SIZE];
+        Grid = new Cell[GRID_SIZE, GRID_SIZE];
         for (int x = 0; x < GRID_SIZE; x++)
         {
             for (int y = 0; y < GRID_SIZE; y++)
             {
-                _grid[x, y] = new Cell { Position = new Vector2Int(x, y), Visited = false, IsTile = false };
+                Grid[x, y] = new Cell { Position = new Vector2Int(x, y), Visited = false, IsTile = false };
             }
         }
     }
@@ -52,20 +52,20 @@ public class MazeGenerator : MonoBehaviour
         Vector2Int i2 = new Vector2Int(x, y - 1);
         Vector2Int i3 = new Vector2Int(x - 1, y);
         if (ValidPosition(i0))
-            neighbours.Add(_grid[i0.x, i0.y]);
+            neighbours.Add(Grid[i0.x, i0.y]);
         if (ValidPosition(i1))
-            neighbours.Add(_grid[i1.x, i1.y]);
+            neighbours.Add(Grid[i1.x, i1.y]);
         if (ValidPosition(i2))
-            neighbours.Add(_grid[i2.x, i2.y]);
+            neighbours.Add(Grid[i2.x, i2.y]);
         if (ValidPosition(i3))
-            neighbours.Add(_grid[i3.x, i3.y]);
+            neighbours.Add(Grid[i3.x, i3.y]);
         
         return neighbours.ToArray();
     }
 
     private void UpdateGrid(Cell cell)
     {
-        _grid[cell.Position.x, cell.Position.y] = cell;
+        Grid[cell.Position.x, cell.Position.y] = cell;
     }
 
     public IEnumerator Generate()
@@ -77,12 +77,12 @@ public class MazeGenerator : MonoBehaviour
         int firstX = Random.Range(1, GRID_SIZE - 1);
         int firstY = Random.Range(1, GRID_SIZE - 1);
 
-        _grid[firstX, firstY].Visited = true;
-        _grid[firstX, firstY].IsTile = true;
-        visitedList.Add(_grid[firstX, firstY]);
-        tileList.Add(_grid[firstX, firstY]);
+        Grid[firstX, firstY].Visited = true;
+        Grid[firstX, firstY].IsTile = true;
+        visitedList.Add(Grid[firstX, firstY]);
+        tileList.Add(Grid[firstX, firstY]);
 
-        Cell[] neighbours = GetNeighbours(_grid[firstX, firstY]);
+        Cell[] neighbours = GetNeighbours(Grid[firstX, firstY]);
 
         wallList.AddRange(neighbours);
         
@@ -131,7 +131,7 @@ public class MazeGenerator : MonoBehaviour
         {
             for (int y = 0; y < GRID_SIZE; y++)
             {
-                if (!_grid[x, y].IsTile)
+                if (!Grid[x, y].IsTile)
                 {
                     GameObject tile = Instantiate(_wallPF, transform);
                     tile.transform.position = new Vector3(x * 2, 0, y * 2);
